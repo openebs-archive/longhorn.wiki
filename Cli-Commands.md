@@ -1,8 +1,21 @@
-### Remove a replica from the controller
+### Start replica on host network
 ```
-docker exec -it <Controller's Container ID> longhorn rm-replica tcp://<Replica IP>:9502
+docker run -d -it --network="host" -P --expose 9502-9504 -v vol1:/volume  -v /mnt/stor1:/stor1 <openebs/longhorn:ImageTag> launch replica --listen <ReplicaIp>:9502 --size <size> /stor1
 ```
-### Add a replica to the controller
+/mnt/stor1 -- Storage for replica
+### Start controller on public network with one replica
+```
+docker run -d --network="host" -P --expose 3260 <openebs/longhorn:ImageTag> launch controller --frontend gotgt --replica tcp://<Replica IP>:9502 <vol-name> <controlIP>
+```
+### Start controller on public network with multiple replicas
+```
+docker run -d --network="host" -P --expose 3260 <openebs/longhorn:ImageTag> launch controller --frontend gotgt --replica tcp://<Replica1 IP>:9502 --replica tcp://<Replica2 IP>:9502 <vol-name> <controlIP>
+```
+### Add a replica from the controller
 ```
 docker exec -it <Controller's Container ID> longhorn add-replica tcp://<Replica IP>:9502
+```
+### Remove a replica to the controller
+```
+docker exec -it <Controller's Container ID> longhorn rm-replica tcp://<Replica IP>:9502
 ```
