@@ -15,7 +15,19 @@ docker run -d --network="host" -P --expose 3260 <openebs/longhorn:ImageTag> laun
 ```
 docker exec -it <Controller's Container ID> longhorn add-replica tcp://<Replica IP>:9502
 ```
+### List replicas
+```
+docker exec -it <Controller's Container ID> replica ls
+```
 ### Remove a replica to the controller
 ```
 docker exec -it <Controller's Container ID> longhorn rm-replica tcp://<Replica IP>:9502
+```
+### Create snapshot
+```
+docker exec -it <Controller's Container ID> snapshot create
+```
+### List snapshots
+```
+docker exec -it <Controller's Container ID> snapshot ls
 ```
